@@ -81,101 +81,39 @@ git init
 
 Cada template puede publicarse como repository individual usando GitHub's "Use this template".
 
-## 🛠️ Scripts del Monorepo
+## � Uso de Templates
 
-### `scripts/verify-all.sh`
-
-Ejecuta `init.sh` en todos los templates:
+### Cómo usar un template específico
 
 ```bash
-./scripts/verify-all.sh
+# 1. Clonar el monorepo
+git clone https://github.com/oscarygutierrezg/harness-engineering-templates.git
+
+# 2. Copiar el template que necesitas
+cp -r harness-engineering-templates/NOMBRE_DEL_TEMPLATE/ mi-proyecto
+
+# 3. Inicializar como nuevo proyecto
+cd mi-proyecto
+rm -rf .git
+git init
+
+# 4. Parametrizar
+./template-init.sh
 ```
 
-Salida:
-- ✅ Templates que pasan verificación
-- ❌ Templates con problemas
-- Resumen final
+Cada template es completamente independiente una vez copiado.
 
-### `scripts/list-templates.sh`
+## 📋 Estructura de Templates
 
-Lista todos los templates con metadata:
+Cada template incluye:
 
-```bash
-./scripts/list-templates.sh
-```
-
-### `scripts/check-structure.sh`
-
-Valida que cada template tiene la estructura correcta:
-
-```bash
-./scripts/check-structure.sh
-```
-
-Verifica:
-- ✅ Archivos obligatorios presentes
-- ✅ Sistema agéntico completo
-- ✅ Scripts ejecutables
-- ✅ Estructura de carpetas correcta
-
-## 📋 Convenciones del Monorepo
-
-### Nombres de templates
-
-Patrón: `harness-{lenguaje}-{framework}-arquitectura-{tipo}`
-
-Ejemplos:
-- `harness-java-spring-boot-arquitectura-tradicional`
-- `harness-python-flask`
-- `harness-go-arquitectura-tradicional`
-
-### Archivos comunes
-
-Cada template **DEBE** tener:
-
-1. **Sistema agéntico:**
-   - `.claude/agents/` (leader.md, implementer.md, reviewer.md)
-   - `.claude/settings.json`
-   - `AGENTS.md`, `CLAUDE.md`, `CHECKPOINTS.md`
-
-2. **Documentación:**
-   - `README.md` (con placeholders)
-   - `TEMPLATE.md` (guía de uso)
-   - `docs/` (architecture.md, conventions.md, verification.md)
-
-3. **Scripts:**
-   - `init.sh` (verificación)
-   - `template-init.sh` (parametrización)
-   - `template-reset.sh` (reset)
-
-4. **Docker:**
-   - `Dockerfile` (multi-stage)
-   - `.dockerignore`
-   - `DOCKER.md`
-
-5. **Progress tracking:**
-   - `progress/current.md`
-   - `progress/history.md`
-
-6. **Features:**
-   - `feature_list.json` (mínimo 6 features)
-
-### Estructura de código
-
-Cada template tiene:
-
-```
-src/
-├── {subcarpetas organizadas}
-└── {solo archivo principal}
-
-tests/
-├── unit/
-├── integration/
-└── functional/
-```
-
-**Importante:** Solo `.gitkeep` y archivo de entrada (Application.java, main.py, main.go, main.rs)
+- **Sistema agéntico:** `.claude/`, `AGENTS.md`, `CLAUDE.md`, `CHECKPOINTS.md`
+- **Documentación:** `README.md`, `TEMPLATE.md`, `docs/`
+- **Scripts:** `init.sh`, `template-init.sh`, `template-reset.sh`
+- **Docker:** `Dockerfile`, `.dockerignore`, `DOCKER.md`
+- **Features:** `feature_list.json`
+- **Código:** `src/` (solo archivo principal + `.gitkeep` en subcarpetas)
+- **Tests:** `tests/` (unit, integration, functional)
 
 ## 🔄 Actualización de Templates
 
@@ -224,76 +162,12 @@ ls -d harness-python-* | wc -l  # Python
 
 ## 🧪 Testing en CI/CD
 
-Ejemplo de GitHub Actions workflow:
+Eje🎯 Templates como Repositorios Independientes
 
-```yaml
-name: Verify All Templates
+Cada template puede publicarse como repositorio individual en GitHub:
 
-on: [push, pull_request]
-
-jobs:
-  verify:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        template:
-          - harness-java-spring-boot-arquitectura-tradicional
-          - harness-kotlin-spring-boot-arquitectura-tradicional
-          - harness-python-flask
-          - harness-python-fastapi
-          - harness-go-arquitectura-tradicional
-          - harness-rust-arquitectura-tradicional
-          # etc.
-    
-    steps:
-      - uses: actions/checkout@v3
-      
-      - name: Verify ${{ matrix.template }}
-        run: |
-          cd ${{ matrix.template }}
-          ./init.sh
-```
-
-## 🏷️ Versionado
-
-El monorepo usa versionado semántico:
-
-- **MAJOR**: Cambios incompatibles en estructura de templates
-- **MINOR**: Nuevos templates o features
-- **PATCH**: Fixes y mejoras
-
-Tags: `v1.0.0`, `v1.1.0`, etc.
-
-## 📦 Publicación
-
-### GitHub Releases
-
-Crear releases con:
-- Changelog de cambios en cada template
-- Archivos ZIP de templates individuales
-- Documentación actualizada
-
-### Template Repositories
-
-Cada template puede ser un repo separado:
-- Fork del monorepo
-- Filtrar solo el template deseado
-- Publicar como template repository
-
-## 🤝 Contribuir
-
-Ver [CONTRIBUTING.md](CONTRIBUTING.md) para:
-- Agregar nuevos templates
-- Mejorar templates existentes
-- Reportar bugs
-- Proponer mejoras
-
-## 📚 Recursos
-
-- [README principal](README.md) - Documentación completa
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Guía de contribución
-- [LICENSE](LICENSE) - Licencia MIT
-
----
-
-**💡 Tip:** Usa `scripts/verify-all.sh` regularmente para asegurar que todos los templates están en buen estado.
+1. Fork este monorepo
+2. Eliminar todos los templates excepto uno
+3. Mover archivos del template al root
+4. Publicar como "Template repository" en GitHub
+5. Los usuarios podrán usar "Use this template"
