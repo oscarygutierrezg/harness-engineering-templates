@@ -89,6 +89,62 @@ Colección de **8 templates** listos para crear nuevos proyectos con:
 
 ---
 
+## 🚀 Inicio Rápido
+
+### Opción A: Clonar Solo un Template Específico (Recomendado)
+
+Usa `git sparse-checkout` para descargar únicamente el template que necesitas:
+
+```bash
+# Ejemplo: Solo Java tradicional
+git clone --filter=blob:none --sparse \
+  https://github.com/oscarygutierrezg/harness-engineering-templates.git
+
+cd harness-engineering-templates
+git sparse-checkout set harness-java-spring-boot-arquitectura-tradicional
+
+# Copiar template a tu proyecto
+cp -r harness-java-spring-boot-arquitectura-tradicional ../mi-proyecto
+cd ../mi-proyecto
+
+# Limpiar referencia al monorepo
+rm -rf .git
+git init
+
+# Parametrizar
+./template-init.sh
+```
+
+**Templates disponibles para sparse-checkout:**
+- `harness-java-spring-boot-arquitectura-tradicional`
+- `harness-java-spring-boot-arquitectura-hexagonal`
+- `harness-kotlin-spring-boot-arquitectura-tradicional`
+- `harness-kotlin-spring-boot-arquitectura-hexagonal`
+- `harness-python-flask`
+- `harness-python-fastapi`
+- `harness-go-arquitectura-tradicional`
+- `harness-rust-arquitectura-tradicional`
+
+### Opción B: Clonar Todo el Monorepo
+
+Si quieres explorar varios templates o compararlos:
+
+```bash
+# Clonar monorepo completo
+git clone https://github.com/oscarygutierrezg/harness-engineering-templates.git
+
+# Copiar el template que necesites
+cp -r harness-engineering-templates/harness-python-fastapi mi-proyecto
+cd mi-proyecto
+
+# Limpiar y parametrizar
+rm -rf .git
+git init
+./template-init.sh
+```
+
+---
+
 ## 🏗️ Estructura Común
 
 Cada template incluye:
@@ -145,90 +201,48 @@ Cada template incluye:
 📄 Dockerfile                 # Multi-stage build
 📄 .dockerignore              # Exclusiones Docker
 📄 DOCKER.md                  # Documentación Docker
+```
+
+---
+
+## 📝 Después de Copiar un Template
+
 ```bash
-cp -r harness-java-spring-boot-arquitectura-tradicional/ products-api
-cd products-api
-
+# 1. Parametrizar (reemplaza placeholders)
 ./template-init.sh
-# Nombre del proyecto: products-api
-# Group ID: com.acme
-# Artifact ID: products-api
-# Package name: products
 
+# 2. Verificar instalación
 ./init.sh
+
+# 3. Comenzar desarrollo según stack
+```
+
+**Spring Boot:**
+```bash
 mvn clean install
 mvn spring-boot:run
 ```
 
-### Python (FastAPI)
-
+**Python:**
 ```bash
-cp -r harness-python-fastapi/ users-service
-cd users-service
-
-./template-init.sh
-# Nombre del proyecto: users-service
-# Package name: users_service
-
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python src/main.py
 ```
 
-### Go
-
+**Go:**
 ```bash
-cp -r harness-go-arquitectura-tradicional/ orders-api
-cd orders-api
-
-./template-init.sh
-# Nombre del proyecto: orders-api
-# Module name: github.com/acme/orders-api
-
 go mod download
 go run .
 ```
 
-### Rust
-
+**Rust:**
 ```bash
-cp -r harness-rust-arquitectura-tradicional/ payments-service
-cd payments-service
-
-./template-init.sh
-# Nombre del proyecto: payments-service
-# Package name: payments_service
-
 cargo build
-cargo ru
-
-### 3️⃣ Verificar y comenzar
-
-```bash
-./init.sh                    # Verificar entorno
-mvn spring-boot:run          # Java/Kotlin
-# o
-cargo run                    # Rust
-go run .                     # Go
-python src/main.py           # Python
+cargo run
 ```
 
-### 4️⃣ Desarrollar features
-
-Consulta `feature_list.json` y usa el sistema agéntico para implementar incrementalmente.
-
----
-
-## 📖 Ejemplos de Uso
-
-### Spring Boot (Java)
-
-### Arquitectura Tradicional
-
-#### Java tradicional
-```bash
-cd harness-java-spring-boot-arquitectura-tradicional
 ---
 
 ## 🎯 Feature-Driven Development
