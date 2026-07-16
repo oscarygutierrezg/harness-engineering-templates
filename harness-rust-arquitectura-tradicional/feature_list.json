@@ -1,0 +1,95 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "language": "rust",
+  "framework": "axum",
+  "architecture": "traditional",
+  "features": [
+    {
+      "id": 1,
+      "name": "axum_app_base",
+      "description": "Aplicación base con Axum framework, router, health check",
+      "status": "pending",
+      "dependencies": [],
+      "files": [
+        "src/main.rs",
+        "src/handlers/health.rs",
+        "src/middleware/logger.rs"
+      ],
+      "tests": [
+        "tests/functional/health_test.rs"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "database_async",
+      "description": "Configuración de SQLx con PostgreSQL async, migraciones",
+      "status": "pending",
+      "dependencies": [1],
+      "files": [
+        "src/repository/database.rs",
+        "src/models/mod.rs",
+        "migrations/"
+      ],
+      "tests": [
+        "tests/integration/database_test.rs"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "crud_endpoints_async",
+      "description": "Endpoints REST async completos con validación serde",
+      "status": "pending",
+      "dependencies": [1, 2],
+      "files": [
+        "src/handlers/item_handler.rs",
+        "src/services/item_service.rs",
+        "src/repository/item_repository.rs",
+        "src/models/item.rs"
+      ],
+      "tests": [
+        "tests/unit/item_service_test.rs",
+        "tests/functional/item_api_test.rs"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "error_handling",
+      "description": "Manejo de errores con thiserror y anyhow, error responses JSON",
+      "status": "pending",
+      "dependencies": [1],
+      "files": [
+        "src/utils/errors.rs",
+        "src/middleware/error_handler.rs"
+      ],
+      "tests": [
+        "tests/unit/errors_test.rs"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "validation",
+      "description": "Validación con serde y validator crate",
+      "status": "pending",
+      "dependencies": [1],
+      "files": [
+        "src/utils/validator.rs",
+        "src/middleware/validation.rs"
+      ],
+      "tests": [
+        "tests/unit/validator_test.rs"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "logging",
+      "description": "Logging estructurado con tracing y tracing-subscriber",
+      "status": "pending",
+      "dependencies": [1],
+      "files": [
+        "src/utils/logger.rs",
+        "src/middleware/request_logger.rs"
+      ],
+      "tests": []
+    }
+  ]
+}

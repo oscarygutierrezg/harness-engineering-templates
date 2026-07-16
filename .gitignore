@@ -1,0 +1,28 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Environment
+.env
+.env.local
+
+# Build artifacts (cada template tiene su propio .gitignore)
+# Esto es solo para el nivel raíz del monorepo
+
+# Carpetas excluidas del monorepo
+implementados/
+harness-pyhon/

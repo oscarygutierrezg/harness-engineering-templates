@@ -1,0 +1,97 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "description": "REST API con FastAPI. Template parametrizable con async/await y type hints modernos.",
+  "rules": {
+    "one_feature_at_a_time": true,
+    "require_tests_to_close": true,
+    "valid_status": ["pending", "in_progress", "done", "blocked"]
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "fastapi_app_base",
+      "title": "Aplicación FastAPI base",
+      "description": "Configuración básica de FastAPI con routers y documentación automática.",
+      "acceptance": [
+        "Existe src/main.py con app = FastAPI()",
+        "Endpoint GET /health retorna {\"status\": \"ok\"}",
+        "Swagger UI disponible en /docs",
+        "ReDoc disponible en /redoc",
+        "tests/test_app.py valida el health check"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "name": "database_async",
+      "title": "Configuración de base de datos async",
+      "description": "SQLAlchemy async con soporte para PostgreSQL async.",
+      "acceptance": [
+        "Existe src/database.py con async engine",
+        "Soporte para SQLite async (dev) y PostgreSQL async (prod)",
+        "Base declarativa para modelos",
+        "Dependency injection para sessions",
+        "tests/conftest.py con DB async temporal"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "name": "crud_endpoints_async",
+      "title": "Endpoints CRUD async",
+      "description": "Endpoints async con pydantic models para validación.",
+      "acceptance": [
+        "POST /api/items - crear recurso (async)",
+        "GET /api/items - listar todos (async)",
+        "GET /api/items/{id} - obtener uno (async)",
+        "PUT /api/items/{id} - actualizar (async)",
+        "DELETE /api/items/{id} - eliminar (async)",
+        "Usa pydantic BaseModel para request/response",
+        "Documentación auto-generada en /docs",
+        "tests/test_api.py con pytest-asyncio"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "error_handling_fastapi",
+      "title": "Manejo de errores FastAPI",
+      "description": "Exception handlers y HTTPException personalizadas.",
+      "acceptance": [
+        "Existe src/exceptions.py con excepciones custom",
+        "Exception handlers globales registrados",
+        "404, 400, 422, 500 retornan JSON consistente",
+        "Validación pydantic integrada con mensajes claros",
+        "tests/test_errors.py valida manejo de errores"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "dependency_injection",
+      "title": "Dependency Injection",
+      "description": "Uso avanzado de Depends() para servicios y autenticación.",
+      "acceptance": [
+        "Existe src/dependencies.py",
+        "get_db() dependency para DB sessions",
+        "get_current_user() dependency (stub para autenticación futura)",
+        "Ejemplos de uso en endpoints",
+        "tests validan que dependencies funcionan"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "background_tasks",
+      "title": "Background tasks",
+      "description": "Tareas en segundo plano con BackgroundTasks.",
+      "acceptance": [
+        "Endpoint que usa BackgroundTasks",
+        "Ejemplo: envío de email/notificación tras crear recurso",
+        "Logging de background tasks",
+        "tests/test_background.py valida ejecución"
+      ],
+      "status": "pending"
+    }
+  ]
+}

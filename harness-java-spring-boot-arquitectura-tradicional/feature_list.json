@@ -1,0 +1,92 @@
+{
+  "project": "notes-api-java",
+  "description": "API REST de notas con Spring Boot 3.3 y Java 21. Sirve como ejemplo didáctico de Harness Engineering.",
+  "rules": {
+    "one_feature_at_a_time": true,
+    "require_tests_to_close": true,
+    "valid_status": ["pending", "in_progress", "done", "blocked"]
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "domain_model",
+      "title": "Modelo de dominio Note",
+      "description": "Entidad JPA Note con id, title, body, createdAt, updatedAt.",
+      "acceptance": [
+        "Existe src/main/java/com/example/notes/model/Note.java con @Entity",
+        "Campos: Long id, String title, String body, LocalDateTime createdAt, updatedAt",
+        "Anotaciones @PrePersist y @PreUpdate para timestamps automáticos",
+        "test/java/.../model/NoteTest.java valida creación y timestamps"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "name": "repository_layer",
+      "title": "Repositorio JPA",
+      "description": "Interface NoteRepository que extiende JpaRepository.",
+      "acceptance": [
+        "Existe src/main/java/com/example/notes/repository/NoteRepository.java",
+        "Extiende JpaRepository<Note, Long>",
+        "Incluye método List<Note> findByTitleContainingIgnoreCase(String keyword)",
+        "test/java/.../repository/NoteRepositoryTest.java valida búsqueda"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "name": "service_layer",
+      "title": "Servicio de negocio",
+      "description": "NoteService con lógica de negocio CRUD.",
+      "acceptance": [
+        "Existe src/main/java/com/example/notes/service/NoteService.java con @Service",
+        "Métodos: create, findAll, findById, update, delete, search",
+        "Lanza excepción NoteNotFoundException si no encuentra nota",
+        "test/java/.../service/NoteServiceTest.java con @SpringBootTest valida operaciones"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "rest_controller",
+      "title": "REST Controller",
+      "description": "Endpoints REST para operaciones CRUD de notas.",
+      "acceptance": [
+        "Existe src/main/java/com/example/notes/controller/NoteController.java con @RestController",
+        "GET /api/notes - lista todas",
+        "POST /api/notes - crea nota",
+        "GET /api/notes/{id} - obtiene por id",
+        "PUT /api/notes/{id} - actualiza",
+        "DELETE /api/notes/{id} - elimina",
+        "test/java/.../controller/NoteControllerTest.java con @WebMvcTest valida endpoints"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "exception_handling",
+      "title": "Manejo global de excepciones",
+      "description": "ControllerAdvice para manejo centralizado de errores.",
+      "acceptance": [
+        "Existe src/main/java/com/example/notes/exception/GlobalExceptionHandler.java con @ControllerAdvice",
+        "Maneja NoteNotFoundException retornando 404",
+        "Maneja validaciones retornando 400",
+        "test valida respuestas de error correctas"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "search_endpoint",
+      "title": "Endpoint de búsqueda",
+      "description": "Endpoint GET /api/notes/search?q= para buscar notas.",
+      "acceptance": [
+        "GET /api/notes/search?q=keyword busca en title y body",
+        "Búsqueda case-insensitive",
+        "Retorna lista vacía si no hay coincidencias",
+        "test valida búsqueda exitosa y sin resultados"
+      ],
+      "status": "pending"
+    }
+  ]
+}

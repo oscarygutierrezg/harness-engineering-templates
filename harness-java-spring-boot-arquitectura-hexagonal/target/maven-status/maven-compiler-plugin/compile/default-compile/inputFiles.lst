@@ -1,0 +1,16 @@
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/NotesApplication.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/application/service/NoteService.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/domain/exception/NoteNotFoundException.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/domain/model/Note.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/domain/port/in/CreateNoteUseCase.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/domain/port/in/DeleteNoteUseCase.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/domain/port/in/FindNoteUseCase.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/domain/port/in/SearchNoteUseCase.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/domain/port/in/UpdateNoteUseCase.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/domain/port/out/NoteRepository.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/infrastructure/adapter/in/rest/GlobalExceptionHandler.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/infrastructure/adapter/in/rest/NoteController.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/infrastructure/adapter/out/persistence/NoteJpaEntity.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/infrastructure/adapter/out/persistence/NoteJpaRepository.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/infrastructure/adapter/out/persistence/NoteRepositoryAdapter.java
+/Users/oscargutierrezborges/other-workspace/ia/harness-java-spring-boot-arquitectura-hexagonal/src/main/java/com/example/notes/infrastructure/config/BeanConfiguration.java

@@ -1,0 +1,94 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "language": "go",
+  "framework": "gin",
+  "architecture": "traditional",
+  "features": [
+    {
+      "id": 1,
+      "name": "gin_app_base",
+      "description": "Aplicación base con Gin framework, router, health check",
+      "status": "pending",
+      "dependencies": [],
+      "files": [
+        "main.go",
+        "src/handlers/health.go",
+        "src/middleware/logger.go"
+      ],
+      "tests": [
+        "tests/functional/health_test.go"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "database_setup",
+      "description": "Configuración de GORM con PostgreSQL, migraciones automáticas",
+      "status": "pending",
+      "dependencies": [1],
+      "files": [
+        "src/repository/database.go",
+        "src/models/base.go"
+      ],
+      "tests": [
+        "tests/integration/database_test.go"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "crud_endpoints",
+      "description": "Endpoints REST completos (GET, POST, PUT, DELETE) con validación",
+      "status": "pending",
+      "dependencies": [1, 2],
+      "files": [
+        "src/handlers/item_handler.go",
+        "src/services/item_service.go",
+        "src/repository/item_repository.go",
+        "src/models/item.go"
+      ],
+      "tests": [
+        "tests/unit/item_service_test.go",
+        "tests/functional/item_api_test.go"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "error_handling",
+      "description": "Manejo centralizado de errores, custom errors, middleware de recuperación",
+      "status": "pending",
+      "dependencies": [1],
+      "files": [
+        "src/utils/errors.go",
+        "src/middleware/error_handler.go"
+      ],
+      "tests": [
+        "tests/unit/errors_test.go"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "validation",
+      "description": "Validación de request bodies con go-playground/validator",
+      "status": "pending",
+      "dependencies": [1],
+      "files": [
+        "src/utils/validator.go",
+        "src/middleware/validation.go"
+      ],
+      "tests": [
+        "tests/unit/validator_test.go"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "logging",
+      "description": "Logging estructurado con zerolog, correlation IDs",
+      "status": "pending",
+      "dependencies": [1],
+      "files": [
+        "src/utils/logger.go",
+        "src/middleware/request_logger.go"
+      ],
+      "tests": []
+    }
+  ]
+}

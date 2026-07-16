@@ -1,0 +1,46 @@
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Documentation
+docs/_build/
+*.md
+
+# Development
+.env
+.env.local
+*.log
+
+# Template files (no copiar al contenedor)
+template-init.sh
+template-reset.sh
+TEMPLATE.md
+init.sh
+
+# Tests
+tests/

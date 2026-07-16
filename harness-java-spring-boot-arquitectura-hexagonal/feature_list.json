@@ -1,0 +1,165 @@
+{
+  "project": "notes-api-hexagonal-java",
+  "description": "API REST de notas con arquitectura hexagonal usando Spring Boot 3.3 y Java 21. Sirve como ejemplo didáctico de Harness Engineering.",
+  "rules": {
+    "one_feature_at_a_time": true,
+    "require_tests_to_close": true,
+    "valid_status": ["pending", "in_progress", "done", "blocked"]
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "domain_model",
+      "title": "Modelo de dominio Note (POJO puro)",
+      "description": "Entidad de dominio Note como POJO puro (sin @Entity, sin Spring).",
+      "acceptance": [
+        "Existe src/main/java/com/example/notes/domain/model/Note.java",
+        "Es un POJO puro: sin @Entity, sin anotaciones JPA, sin Spring",
+        "Campos: Long id, String title, String body, LocalDateTime createdAt, updatedAt",
+        "Constructor, getters, setters, equals, hashCode",
+        "test/unit/domain/model/NoteTest.java valida creación sin framework"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "name": "domain_ports",
+      "title": "Ports de dominio (use cases y repository)",
+      "description": "Interfaces de use cases (driving ports) y repository (driven port) en domain layer.",
+      "acceptance": [
+        "Existe src/main/java/com/example/notes/domain/port/in/CreateNoteUseCase.java",
+        "Existe FindNoteUseCase, UpdateNoteUseCase, DeleteNoteUseCase, SearchNoteUseCase",
+        "Existe src/main/java/com/example/notes/domain/port/out/NoteRepository.java",
+        "NoteRepository es interfaz con métodos: save, findById, findAll, deleteById, searchByKeyword",
+        "Ninguna interfaz extiende Spring o JPA",
+        "test/unit/domain/port/ valida que son interfaces sin implementación"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "name": "domain_exceptions",
+      "title": "Excepciones de dominio",
+      "description": "Excepciones custom del dominio (NoteNotFoundException, etc.).",
+      "acceptance": [
+        "Existe src/main/java/com/example/notes/domain/exception/NoteNotFoundException.java",
+        "Extiende RuntimeException",
+        "No depende de Spring",
+        "test/unit/domain/exception/ valida construcción y mensaje"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "application_service",
+      "title": "Servicio de aplicación (implementa use cases)",
+      "description": "NoteService implementa use cases y usa repository port.",
+      "acceptance": [
+        "Existe src/main/java/com/example/notes/application/service/NoteService.java",
+        "Implementa todos los use cases (CreateNoteUseCase, FindNoteUseCase, etc.)",
+        "Inyecta NoteRepository (driven port) por constructor",
+        "Anotado con @Service",
+        "Lógica de negocio: validaciones, timestamps, búsqueda",
+        "test/unit/application/service/NoteServiceTest.java sin @SpringBootTest usa mocks"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "infrastructure_jpa_entities",
+      "title": "JPA entities y mappers",
+      "description": "NoteJpaEntity separada de domain model, con mappers toDomain/fromDomain.",
+      "acceptance": [
+        "Existe src/main/java/.../infrastructure/adapter/out/persistence/NoteJpaEntity.java",
+        "Anotada con @Entity @Table",
+        "Método toDomain() retorna domain.model.Note",
+        "Método estático fromDomain(Note) retorna NoteJpaEntity",
+        "test/integration/infrastructure/adapter/out/persistence/NoteJpaEntityTest.java valida mappers"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "infrastructure_repository_adapter",
+      "title": "Adaptador de repositorio JPA",
+      "description": "NoteRepositoryAdapter implementa NoteRepository port usando Spring Data JPA.",
+      "acceptance": [
+        "Existe NoteJpaRepository extends JpaRepository<NoteJpaEntity, Long>",
+        "Existe NoteRepositoryAdapter implements NoteRepository (domain port)",
+        "NoteRepositoryAdapter usa NoteJpaRepository internamente",
+        "Convierte entre domain.model.Note y NoteJpaEntity usando mappers",
+        "test/integration/.../NoteRepositoryAdapterTest.java con @DataJpaTest valida persistencia"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "name": "infrastructure_rest_controller",
+      "title": "REST Controller",
+      "description": "NoteController expone endpoints REST inyectando use cases.",
+      "acceptance": [
+        "Existe src/main/java/.../infrastructure/adapter/in/rest/NoteController.java",
+        "Anotado con @RestController @RequestMapping(\"/api/notes\")",
+        "Inyecta use cases (CreateNoteUseCase, FindNoteUseCase, etc.) no NoteService directamente",
+        "Endpoints: GET /api/notes, POST /api/notes, GET /{id}, PUT /{id}, DELETE /{id}",
+        "test/integration/.../NoteControllerTest.java con @WebMvcTest valida endpoints"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "name": "infrastructure_exception_handler",
+      "title": "Manejo global de excepciones",
+      "description": "GlobalExceptionHandler captura excepciones de dominio y devuelve responses apropiadas.",
+      "acceptance": [
+        "Existe GlobalExceptionHandler con @ControllerAdvice",
+        "Maneja NoteNotFoundException retornando 404",
+        "Maneja IllegalArgumentException retornando 400",
+        "test valida respuestas de error correctas"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "name": "infrastructure_config",
+      "title": "Configuración Spring",
+      "description": "BeanConfiguration wire dependencies y NotesApplication main class.",
+      "acceptance": [
+        "Existe src/main/java/.../infrastructure/config/BeanConfiguration.java",
+        "Configura beans si es necesario",
+        "Existe NotesApplication.java con @SpringBootApplication main",
+        "application.properties configurado para H2",
+        "Aplicación arranca correctamente con mvn spring-boot:run"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 10,
+      "name": "search_endpoint",
+      "title": "Endpoint de búsqueda",
+      "description": "GET /api/notes/search?q=keyword para buscar notas.",
+      "acceptance": [
+        "Implementado SearchNoteUseCase en NoteService",
+        "NoteRepository.searchByKeyword implementado en adapter",
+        "GET /api/notes/search?q=keyword funciona",
+        "Búsqueda case-insensitive en title y body",
+        "test/functional/ valida búsqueda end-to-end"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 11,
+      "name": "functional_tests",
+      "title": "Tests funcionales end-to-end",
+      "description": "Tests completos que verifican flujo desde HTTP hasta DB.",
+      "acceptance": [
+        "Existe test/functional/NotesApiFunctionalTest.java",
+        "Usa @SpringBootTest(webEnvironment = RANDOM_PORT)",
+        "Usa TestRestTemplate o REST Assured",
+        "Valida crear, listar, buscar, actualizar, eliminar notas via REST",
+        "Todos los tests pasan"
+      ],
+      "status": "pending"
+    }
+  ]
+}

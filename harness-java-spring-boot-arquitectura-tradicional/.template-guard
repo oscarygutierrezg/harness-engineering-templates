@@ -1,0 +1,11 @@
+#!/bin/bash
+
+echo "⚠️  ESTE ES UN TEMPLATE PARAMETRIZABLE"
+echo ""
+echo "Antes de ejecutar init.sh, debes:"
+echo "  1. Ejecutar ./template-init.sh"
+echo "  2. Configurar tu proyecto (nombre, paquetes, etc.)"
+echo ""
+echo "Consulta TEMPLATE.md para más información."
+echo ""
+exit 1

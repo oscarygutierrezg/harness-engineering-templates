@@ -1,0 +1,36 @@
+# Git
+.git/
+.gitignore
+
+# Rust
+target/
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# Testing
+*.profraw
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Documentation
+docs/_build/
+*.md
+
+# Development
+.env
+.env.local
+*.log
+
+# Template files
+template-init.sh
+template-reset.sh
+TEMPLATE.md
+init.sh
+
+# Tests
+tests/

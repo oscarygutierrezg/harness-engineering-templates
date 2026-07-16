@@ -1,0 +1,46 @@
+# Git
+.git/
+.gitignore
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+
+# Build
+bin/
+*.o
+*.a
+
+# Testing
+coverage.txt
+coverage.html
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Documentation
+docs/_build/
+*.md
+
+# Development
+.env
+.env.local
+*.log
+
+# Template files
+template-init.sh
+template-reset.sh
+TEMPLATE.md
+init.sh
+
+# Tests
+tests/

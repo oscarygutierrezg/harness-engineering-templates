@@ -1,0 +1,89 @@
+{
+  "project": "notes-api-kotlin",
+  "description": "API REST de notas con Spring Boot 3.3 y Kotlin. Sirve como ejemplo didáctico de Harness Engineering.",
+  "rules": {
+    "one_feature_at_a_time": true,
+    "require_tests_to_close": true,
+    "valid_status": ["pending", "in_progress", "done", "blocked"]
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "domain_model",
+      "title": "Modelo de dominio Note",
+      "description": "Data class Note con anotaciones JPA.",
+      "acceptance": [
+        "Existe src/main/kotlin/com/example/notes/model/Note.kt con @Entity",
+        "Data class con: id, title, body, createdAt, updatedAt",
+        "Uso de @PrePersist y @PreUpdate para timestamps",
+        "test/kotlin/.../model/NoteTest.kt valida creación"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "name": "repository_layer",
+      "title": "Repositorio JPA",
+      "description": "Interface NoteRepository con Spring Data JPA.",
+      "acceptance": [
+        "Existe src/main/kotlin/com/example/notes/repository/NoteRepository.kt",
+        "Interface que extiende JpaRepository<Note, Long>",
+        "Método findByTitleContainingIgnoreCase(keyword: String)",
+        "test/kotlin/.../repository/NoteRepositoryTest.kt valida búsqueda"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "name": "service_layer",
+      "title": "Servicio de negocio",
+      "description": "NoteService con lógica CRUD usando estilo Kotlin.",
+      "acceptance": [
+        "Existe src/main/kotlin/com/example/notes/service/NoteService.kt con @Service",
+        "Métodos: create, findAll, findById, update, delete, search",
+        "Usa null-safety de Kotlin y lanza NoteNotFoundException",
+        "test/kotlin/.../service/NoteServiceTest.kt valida operaciones"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "rest_controller",
+      "title": "REST Controller",
+      "description": "Endpoints REST escritos en Kotlin idiomático.",
+      "acceptance": [
+        "Existe src/main/kotlin/com/example/notes/controller/NoteController.kt con @RestController",
+        "Endpoints: GET/POST /api/notes, GET/PUT/DELETE /api/notes/{id}",
+        "Uso de ResponseEntity y status codes apropiados",
+        "test/kotlin/.../controller/NoteControllerTest.kt con @WebMvcTest"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "exception_handling",
+      "title": "Manejo global de excepciones",
+      "description": "ControllerAdvice en Kotlin para errores.",
+      "acceptance": [
+        "Existe src/main/kotlin/com/example/notes/exception/GlobalExceptionHandler.kt",
+        "Maneja NoteNotFoundException -> 404",
+        "Maneja validaciones -> 400",
+        "test valida formato de respuestas de error"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "search_endpoint",
+      "title": "Endpoint de búsqueda",
+      "description": "GET /api/notes/search con query parameter.",
+      "acceptance": [
+        "GET /api/notes/search?q=keyword",
+        "Búsqueda case-insensitive en title y body",
+        "Retorna lista vacía si no hay matches",
+        "test valida búsqueda con y sin resultados"
+      ],
+      "status": "pending"
+    }
+  ]
+}

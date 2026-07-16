@@ -1,0 +1,92 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "description": "REST API con Flask. Template parametrizable con arquitectura tradicional.",
+  "rules": {
+    "one_feature_at_a_time": true,
+    "require_tests_to_close": true,
+    "valid_status": ["pending", "in_progress", "done", "blocked"]
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "flask_app_base",
+      "title": "Aplicación Flask base",
+      "description": "Configuración básica de Flask con blueprint principal y health check.",
+      "acceptance": [
+        "Existe src/app.py con create_app() factory pattern",
+        "Endpoint GET /health retorna {\"status\": \"ok\"}",
+        "La app usa Blueprints para organizar rutas",
+        "tests/test_app.py valida el health check"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "name": "database_setup",
+      "title": "Configuración de base de datos",
+      "description": "SQLAlchemy con modelos base y migraciones.",
+      "acceptance": [
+        "Existe src/database.py con configuración SQLAlchemy",
+        "Soporte para SQLite (dev) y PostgreSQL (prod)",
+        "Script de migraciones con Flask-Migrate",
+        "tests/conftest.py crea DB temporal para tests"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "name": "crud_endpoints",
+      "title": "Endpoints CRUD REST",
+      "description": "Endpoints básicos para crear, leer, actualizar y eliminar recursos.",
+      "acceptance": [
+        "POST /api/items - crear recurso",
+        "GET /api/items - listar todos",
+        "GET /api/items/<id> - obtener uno",
+        "PUT /api/items/<id> - actualizar",
+        "DELETE /api/items/<id> - eliminar",
+        "Retornan JSON con códigos HTTP correctos",
+        "tests/test_api.py cubre los 5 endpoints"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "error_handling",
+      "title": "Manejo de errores",
+      "description": "Error handlers globales y excepciones personalizadas.",
+      "acceptance": [
+        "Existe src/exceptions.py con excepciones custom",
+        "Error handlers retornan JSON consistente",
+        "404, 400, 500 tienen formato {\"error\": \"...\", \"message\": \"...\"}",
+        "tests/test_errors.py valida manejo de errores"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "validation",
+      "title": "Validación de datos",
+      "description": "Validación de request/response con marshmallow o pydantic.",
+      "acceptance": [
+        "Existe src/schemas.py con schemas de validación",
+        "POST/PUT validan datos antes de procesar",
+        "Errores de validación retornan 400 con detalles",
+        "tests/test_validation.py cubre casos válidos e inválidos"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "logging",
+      "title": "Sistema de logging",
+      "description": "Configuración de logs estructurados con rotación.",
+      "acceptance": [
+        "Existe src/logging_config.py",
+        "Logs en formato JSON para prod",
+        "Logs incluyen request_id para trazabilidad",
+        "Configuración de niveles por entorno (dev/prod)"
+      ],
+      "status": "pending"
+    }
+  ]
+}
