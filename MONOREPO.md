@@ -17,6 +17,7 @@ harness-engineering-templates/
 ├── harness-kotlin-spring-boot-arquitectura-hexagonal/
 ├── harness-python-flask/
 ├── harness-python-fastapi/
+├── harness-nodejs-express/
 ├── harness-go-arquitectura-tradicional/
 ├── harness-rust-arquitectura-tradicional/
 ├── README.md                                 # Documentación principal

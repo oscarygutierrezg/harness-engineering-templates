@@ -4,7 +4,7 @@
 
 ## 🚀 ¿Qué es esto?
 
-Colección de **8 templates** listos para crear nuevos proyectos con:
+Colección de **9 templates** listos para crear nuevos proyectos con:
 
 ✅ **Sistema agéntico** completo (multi-agente con Leader/Implementer/Reviewer)  
 ✅ **Estructura organizada** (src/, tests/ con subcarpetas)  
@@ -69,6 +69,16 @@ Colección de **8 templates** listos para crear nuevos proyectos con:
 - 6 features planificadas
 - Docker multi-stage (python:3.11-slim → python:3.11-alpine)
 
+### Node.js
+
+#### 🟢 harness-nodejs-express
+**Template:** Express REST API con arquitectura tradicional
+- Express 4 + Node.js 18+
+- Knex.js (Query Builder) + PostgreSQL
+- Validación con Joi + Logging con Winston
+- 6 features planificadas
+- Docker multi-stage (node:20-alpine → node:20-alpine)
+
 ### Go & Rust
 
 #### 🔷 harness-go-arquitectura-tradicional
@@ -122,6 +132,7 @@ git init
 - `harness-kotlin-spring-boot-arquitectura-hexagonal`
 - `harness-python-flask`
 - `harness-python-fastapi`
+- `harness-nodejs-express`
 - `harness-go-arquitectura-tradicional`
 - `harness-rust-arquitectura-tradicional`
 
@@ -231,6 +242,13 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
+**Node.js:**
+```bash
+npm install
+npm run migrate
+npm start
+```
+
 **Go:**
 ```bash
 go mod download
@@ -266,6 +284,15 @@ Cada template incluye `feature_list.json` con features predefinidas:
 6. **infrastructure_repository_adapter** - Adapter implementa port
 7. **infrastructure_rest_controller** - Controller inyecta use cases
 8. **infrastructure_exception_handler** - @ControllerAdvice
+
+### Node.js Express (6 features)
+1. **express_app_base** - Aplicación Express base con health check
+2. **database_setup** - Knex + PostgreSQL + migraciones
+3. **crud_endpoints** - Endpoints REST CRUD
+4. **error_handling** - Manejo centralizado de errores
+5. **validation** - Validación con Joi
+6. **logging** - Logging estructurado con Winston
+
 ---
 
 ## 🏛️ Comparación de Arquitecturas
@@ -293,6 +320,7 @@ Cada template incluye `feature_list.json` con features predefinidas:
 | Kotlin Spring Boot | JVM | Coroutines | ~30-60s | ~50-70 MB (JAR) | ~100-300 MB |
 | Flask | Interpreted | Sync (WSGI) | N/A | N/A | ~50-100 MB |
 | FastAPI | Interpreted | Native async | N/A | N/A | ~50-100 MB |
+| Node.js + Express | Interpreted | Event loop (async) | N/A | N/A | ~50-100 MB |
 | Go + Gin | Compiled | Goroutines | ~5-10s | ~15-30 MB | ~10-50 MB |
 | Rust + Axum | Compiled | Tokio (async) | ~60-120s | ~5-15 MB | ~5-20 MB |
 
@@ -345,6 +373,7 @@ Todos los templates incluyen soporte Docker optimizado:
 |----------|---------|---------|-------|
 | Java/Kotlin Spring Boot | ~600 MB | ~200 MB | ~200 MB |
 | Python Flask/FastAPI | ~400 MB | ~100 MB | ~100 MB |
+| Node.js + Express | ~200 MB | ~120-180 MB | ~150 MB |
 | Go + Gin | ~300 MB | ~15 MB | ~20-30 MB ⚡ |
 | Rust + Axum | ~1.5 GB | ~10 MB | ~20-30 MB ⚡ |
 
@@ -375,6 +404,7 @@ Cada template usa placeholders que se reemplazan con `template-init.sh`:
 |----------|--------------|
 | Spring Boot | `{{PROJECT_NAME}}`, `{{GROUP_ID}}`, `{{ARTIFACT_ID}}`, `{{PACKAGE_NAME}}`, `{{MAIN_CLASS}}` |
 | Python | `{{PROJECT_NAME}}`, `{{PACKAGE_NAME}}` |
+| Node.js | `{{PROJECT_NAME}}`, `{{PACKAGE_NAME}}` |
 | Go | `{{PROJECT_NAME}}`, `{{MODULE_NAME}}` |
 | Rust | `{{PROJECT_NAME}}`, `{{PACKAGE_NAME}}` |
 
@@ -402,6 +432,8 @@ MIT License - ver archivo LICENSE para detalles.
 - [MapStruct Documentation](https://mapstruct.org/)
 - [Flask Documentation](https://flask.palletsprojects.com/)
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
+- [Express Documentation](https://expressjs.com/)
+- [Knex.js Documentation](https://knexjs.org/)
 - [Gin Framework](https://gin-gonic.com/)
 - [Axum Framework](https://github.com/tokio-rs/axum)
 

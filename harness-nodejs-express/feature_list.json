@@ -1,0 +1,94 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "description": "REST API con Node.js, Express, PostgreSQL y Knex.js. Template parametrizable con arquitectura tradicional.",
+  "rules": {
+    "one_feature_at_a_time": true,
+    "require_tests_to_close": true,
+    "valid_status": ["pending", "in_progress", "done", "blocked"]
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "express_app_base",
+      "title": "Aplicación Express base",
+      "description": "Configuración básica de Express con app factory, middlewares esenciales (cors, helmet, json) y health check.",
+      "acceptance": [
+        "Existe src/app.js con createApp() factory pattern",
+        "Existe src/server.js como punto de entrada que llama a app.listen()",
+        "Endpoint GET /health retorna { \"status\": \"ok\" }",
+        "La app usa un Router principal para organizar rutas",
+        "tests/functional/health.test.js valida el health check"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "name": "database_setup",
+      "title": "Configuración de base de datos con Knex",
+      "description": "Knex configurado contra PostgreSQL, con knexfile.js por entorno y migraciones iniciales.",
+      "acceptance": [
+        "Existe knexfile.js con entornos development/test/production",
+        "Existe src/config/database.js que exporta la instancia de Knex",
+        "Existe al menos una migración en migrations/ para la tabla principal",
+        "tests/integration usa una base de datos de test aislada (DB_NAME_TEST)"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "name": "crud_endpoints",
+      "title": "Endpoints CRUD REST",
+      "description": "Endpoints básicos para crear, leer, actualizar y eliminar recursos usando Knex Query Builder.",
+      "acceptance": [
+        "POST /api/items - crear recurso",
+        "GET /api/items - listar todos",
+        "GET /api/items/:id - obtener uno",
+        "PUT /api/items/:id - actualizar",
+        "DELETE /api/items/:id - eliminar",
+        "Retornan JSON con códigos HTTP correctos",
+        "tests/functional/items.test.js cubre los 5 endpoints"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "error_handling",
+      "title": "Manejo de errores",
+      "description": "Middleware de manejo de errores centralizado y excepciones personalizadas.",
+      "acceptance": [
+        "Existe src/utils/errors.js con clases de error custom (AppError, NotFoundError, ValidationError)",
+        "Existe src/middlewares/errorHandler.js como middleware final de Express",
+        "404, 400, 500 tienen formato { \"error\": \"...\", \"message\": \"...\" }",
+        "tests/unit/errorHandler.test.js valida el manejo de errores"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "validation",
+      "title": "Validación de datos",
+      "description": "Validación de request/response con Joi mediante middleware reutilizable.",
+      "acceptance": [
+        "Existe src/schemas/ con schemas Joi de validación",
+        "Existe src/middlewares/validate.js como middleware genérico de validación",
+        "POST/PUT validan el body antes de llegar al controller",
+        "Errores de validación retornan 400 con detalles por campo",
+        "tests/unit/validate.test.js cubre casos válidos e inválidos"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "logging",
+      "title": "Sistema de logging",
+      "description": "Configuración de logs estructurados con Winston y correlación de requests.",
+      "acceptance": [
+        "Existe src/config/logger.js con Winston configurado",
+        "Logs en formato JSON para producción",
+        "Middleware de request logging incluye request_id para trazabilidad",
+        "Configuración de niveles por entorno (development/production)"
+      ],
+      "status": "pending"
+    }
+  ]
+}
